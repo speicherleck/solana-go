@@ -48,8 +48,12 @@ func HashFromBase58(in string) (Hash, error) {
 }
 
 // HashFromBytes decodes a byte slice into a Hash.
-func HashFromBytes(in []byte) Hash {
-	return Hash(PublicKeyFromBytes(in))
+func HashFromBytes(in []byte) (Hash, error) {
+	tmp, err := PublicKeyFromBytes(in)
+	if err != nil {
+		return Hash{}, err
+	}
+	return Hash(tmp), nil
 }
 
 // MarshalText implements encoding.TextMarshaler.

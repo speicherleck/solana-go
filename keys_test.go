@@ -67,12 +67,12 @@ func TestPublicKeyFromBytes(t *testing.T) {
 			require.NoError(t, err)
 
 			if test.isErr {
-				require.Panics(t, func() {
-					actual := PublicKeyFromBytes(bytes)
-					require.Equal(t, zeroPublicKey, actual)
-				})
+				actual, err := PublicKeyFromBytes(bytes)
+				require.Error(t, err)
+				require.Equal(t, zeroPublicKey, actual)
 			} else {
-				actual := PublicKeyFromBytes(bytes)
+				actual, err := PublicKeyFromBytes(bytes)
+				require.NoError(t, err)
 				require.Equal(t, test.expected, actual)
 			}
 		})

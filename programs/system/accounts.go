@@ -71,14 +71,26 @@ func (obj *NonceAccount) UnmarshalWithDecoder(decoder *bin.Decoder) (err error) 
 		if err != nil {
 			return err
 		}
-		obj.AuthorizedPubkey = solana.PublicKeyFromBytes(buf)
+
+		pubKey, err := solana.PublicKeyFromBytes(buf)
+		if err != nil {
+			return err
+		}
+		
+		obj.AuthorizedPubkey = pubKey
 	}
 	{
 		buf, err := decoder.ReadNBytes(32)
 		if err != nil {
 			return err
 		}
-		obj.Nonce = solana.PublicKeyFromBytes(buf)
+
+		pubKey, err := solana.PublicKeyFromBytes(buf)
+		if err != nil {
+			return err
+		}
+
+		obj.Nonce = pubKey
 	}
 	return obj.FeeCalculator.UnmarshalWithDecoder(decoder)
 }

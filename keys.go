@@ -161,15 +161,16 @@ type PublicKey [PublicKeyLength]byte
 
 // PublicKeyFromBytes creates a PublicKey from a byte slice that must be 32 bytes long.
 // NOTE: it will accept on- and off-curve pubkeys.
-func PublicKeyFromBytes(in []byte) (out PublicKey) {
+func PublicKeyFromBytes(in []byte) (out PublicKey, err error) {
 	byteCount := len(in)
 
 	if byteCount != PublicKeyLength {
-		panic(fmt.Errorf("invalid public key size, expected %v, got %d", PublicKeyLength, byteCount))
+		err = fmt.Errorf("invalid public key size, expected %v, got %d", PublicKeyLength, byteCount)
 	}
 
 	copy(out[:], in)
-	return
+
+	return out, err
 }
 
 // MPK is a convenience alias for MustPublicKeyFromBase58
@@ -630,7 +631,8 @@ func CreateWithSeed(base PublicKey, seed string, owner PublicKey) (PublicKey, er
 	b = append(b, seed[:]...)
 	b = append(b, owner[:]...)
 	hash := sha256.Sum256(b)
-	return PublicKeyFromBytes(hash[:]), nil
+
+	return PublicKeyFromBytes(hash[:])
 }
 
 const PDA_MARKER = "ProgramDerivedAddress"
@@ -663,7 +665,7 @@ func CreateProgramAddress(seeds [][]byte, programID PublicKey) (PublicKey, error
 		return PublicKey{}, errors.New("invalid seeds; address must fall off the curve")
 	}
 
-	return PublicKeyFromBytes(hash[:]), nil
+	return PublicKeyFromBytes(hash[:])
 }
 
 // Check if the provided `b` is on the ed25519 curve.

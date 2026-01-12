@@ -51,7 +51,13 @@ func (mint *Mint) UnmarshalWithDecoder(dec *bin.Decoder) (err error) {
 			if err != nil {
 				return err
 			}
-			mint.MintAuthority = solana.PublicKeyFromBytes(v).ToPointer()
+
+			pubKey, err := solana.PublicKeyFromBytes(v)
+			if err != nil {
+				return err
+			}
+
+			mint.MintAuthority = pubKey.ToPointer()
 		} else {
 			// discard:
 			_, err := dec.ReadNBytes(32)
@@ -91,7 +97,13 @@ func (mint *Mint) UnmarshalWithDecoder(dec *bin.Decoder) (err error) {
 			if err != nil {
 				return err
 			}
-			mint.FreezeAuthority = solana.PublicKeyFromBytes(v).ToPointer()
+
+			pubKey, err := solana.PublicKeyFromBytes(v)
+			if err != nil {
+				return err
+			}
+
+			mint.FreezeAuthority = pubKey.ToPointer()
 		} else {
 			// discard:
 			_, err := dec.ReadNBytes(32)
@@ -198,14 +210,25 @@ func (mint *Account) UnmarshalWithDecoder(dec *bin.Decoder) (err error) {
 		if err != nil {
 			return err
 		}
-		mint.Mint = solana.PublicKeyFromBytes(v)
+
+		pubKey, err := solana.PublicKeyFromBytes(v)
+		if err != nil {
+			return err
+		}
+
+		mint.Mint = pubKey
 	}
 	{
 		v, err := dec.ReadNBytes(32)
 		if err != nil {
 			return err
 		}
-		mint.Owner = solana.PublicKeyFromBytes(v)
+		pubKey, err := solana.PublicKeyFromBytes(v)
+		if err != nil {
+			return err
+		}
+
+		mint.Owner = pubKey
 	}
 	{
 		v, err := dec.ReadUint64(binary.LittleEndian)
@@ -224,7 +247,13 @@ func (mint *Account) UnmarshalWithDecoder(dec *bin.Decoder) (err error) {
 			if err != nil {
 				return err
 			}
-			mint.Delegate = solana.PublicKeyFromBytes(v).ToPointer()
+
+			pubKey, err := solana.PublicKeyFromBytes(v)
+			if err != nil {
+				return err
+			}
+
+			mint.Delegate = pubKey.ToPointer()
 		} else {
 			// discard:
 			_, err := dec.ReadNBytes(32)
@@ -276,7 +305,13 @@ func (mint *Account) UnmarshalWithDecoder(dec *bin.Decoder) (err error) {
 			if err != nil {
 				return err
 			}
-			mint.CloseAuthority = solana.PublicKeyFromBytes(v).ToPointer()
+
+			pubKey, err := solana.PublicKeyFromBytes(v)
+			if err != nil {
+				return err
+			}
+
+			mint.CloseAuthority = pubKey.ToPointer()
 		} else {
 			// discard:
 			_, err := dec.ReadNBytes(32)
